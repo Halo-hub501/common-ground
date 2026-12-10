@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Common Ground Blog</title>
+<meta name="claude:search" content="An alternate pharmacy-label design of a five-post student blog on Canada's opioid crisis written in the Rogerian style. It presents the harm-reduction view and the treatment-and-recovery view fairly, finds the common ground, and proposes a compromise with a call to action. It has an illustrated header of two paths joining, a post index, support lines, and an APA reference list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE everyday-serious public-health blog for classmates
+   IDEA a pharmacy box and its label: the page is cut into flat printed rectangles
+   PICTURE a two-tone medicine box (emerald + pink halves) joined by a black band = compromise
+   COLOUR white, emerald #00a86b, pale pink #ffd6e0, black; night #04140d
+   TYPE Schibsted Grotesk 800 display + Schibsted Grotesk text
+   LAYOUT title block across the top, box picture + figures in rectangles beneath; posts as label panels */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0b0b,#eef7f2);--soft:light-dark(#3d4743,#a9bdb3);--line:light-dark(#0b0b0b,#2f4a3d);--panel:light-dark(#ffffff,#0a2418);--blue:light-dark(#00875a,#2fd197);--orange:light-dark(#b3124e,#ff9fbf);--em:#00a86b;--pink:light-dark(#ffd6e0,#3a1a26);--sky:var(--pink)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+a{color:var(--blue)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.prose{max-width:720px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{background:var(--ink);color:var(--bg)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding-block:12px}
+.brand{font-weight:800;font-size:19px;color:var(--bg);text-decoration:none}
+.nav{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:15px}
+.nav a{color:var(--bg);opacity:.8;text-decoration:none;padding:8px 0}
+.nav a:hover,.nav a:focus-visible{opacity:1;text-decoration:underline}
+@media(min-width:900px){.top{position:sticky;top:0;z-index:5}}
+.box{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"t p" "f p";border:2px solid var(--line);margin-top:clamp(20px,3vw,36px)}
+.box .t{grid-area:t;padding:clamp(20px,3vw,36px);border-bottom:2px solid var(--line)}
+.box h1{font-size:clamp(34px,4.6vw,52px)}
+.box .lede{font-size:18px;color:var(--soft);margin:16px 0 0;max-width:52ch}
+.box .p{grid-area:p;background:var(--pink);border-left:2px solid var(--line);display:flex;align-items:center;justify-content:center;padding:16px}
+.box .p svg{width:100%;max-width:440px;height:auto;display:block}
+.box .f{grid-area:f;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.box .f div{padding:16px 20px;border-top:2px solid var(--line)}
+.box .f div:nth-child(odd){border-right:2px solid var(--line)}
+.box .f div:nth-child(1),.box .f div:nth-child(2){border-top:0}
+.box .f div:first-child{background:var(--em);color:#04140d}
+.box .f b{display:block;font-size:clamp(28px,3.2vw,40px);font-weight:800;line-height:1.05;white-space:nowrap;letter-spacing:-.02em}
+.box .f small{display:block;font-size:14px;line-height:1.4;margin-top:4px}
+.src{font-size:14px;color:var(--soft);margin:8px 0 0}
+.key{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:15px;margin-top:12px}
+.key span::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;background:var(--c);border:2px solid var(--line)}
+@media(max-width:760px){.box{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "p" "f"}.box .p{border-left:0;border-bottom:2px solid var(--line)}}
+.index{margin-top:clamp(36px,5vw,64px)}
+.index h2{font-size:clamp(26px,3vw,34px);margin-bottom:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));border:2px solid var(--line)}
+.card{display:block;padding:18px;color:var(--ink);text-decoration:none;border-right:2px solid var(--line);margin-right:-2px;border-bottom:2px solid var(--line);margin-bottom:-2px;background:var(--panel)}
+.card:hover,.card:focus-visible{background:var(--pink)}
+.card i{font-style:normal;font-size:14px;font-weight:700;color:var(--c,var(--soft));display:block}
+.card b{display:block;font-size:19px;line-height:1.2;margin:6px 0}
+.card span{font-size:15px;color:var(--soft);line-height:1.45;display:block}
+.post{margin-top:clamp(40px,6vw,72px)}
+.post>.split,.post>.prose:first-child{border-top:8px solid var(--c,var(--ink));padding-top:clamp(20px,3vw,32px)}
+.post .tag{font-size:15px;font-weight:700;color:var(--c,var(--ink));margin:0 0 10px}
+.post h2{font-size:clamp(30px,3.8vw,44px);max-width:20ch}
+.post .meta{display:inline-block;font-size:14px;font-weight:600;margin:14px 0 0;padding:4px 10px;border:2px solid var(--line)}
+.post p{margin:16px 0 0}
+.post h3{font-size:22px;margin-top:30px}
+.post ul{padding-left:22px;margin:14px 0 0}.post li{margin-top:8px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.aside{border:2px solid var(--line);background:var(--pink);padding:20px;font-size:15px;line-height:1.55}
+#post-2 .aside{background:var(--em);color:#04140d}
+.aside b{display:block;font-size:17px;margin-bottom:6px}
+.aside p{margin:8px 0 0}
+.big{font-size:clamp(40px,4.6vw,56px);font-weight:800;letter-spacing:-.03em;line-height:1;display:block}
+.pull{font-size:21px;font-weight:700;line-height:1.35;background:var(--pink);padding:18px 20px;margin:28px 0 0;border:2px solid var(--line)}
+.both{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:24px;border:2px solid var(--line)}
+.both div{padding:16px 18px;font-size:15px;line-height:1.5}
+.both div+div{border-left:2px solid var(--line)}
+.both b{display:block;font-size:17px;margin-bottom:6px}
+.both .a{background:var(--em);color:#04140d}.both .c{background:var(--pink)}.both .m{background:var(--ink);color:var(--bg)}
+@media(max-width:700px){.both{grid-template-columns:minmax(0,1fr)}.both div+div{border-left:0;border-top:2px solid var(--line)}}
+.story{border-top:2px solid var(--line);padding-top:16px;margin-top:20px}
+.story b{font-size:18px}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));border:2px solid var(--line);margin-top:24px}
+.step{padding:18px;border-right:2px solid var(--line);margin-right:-2px;border-bottom:2px solid var(--line);margin-bottom:-2px}
+.step b{display:block;font-size:17px;line-height:1.3;margin-bottom:8px}
+.step p{margin:0;font-size:15px;line-height:1.55}
+.step.a{background:var(--em);color:#04140d}.step.c{background:var(--pink)}
+.cta{margin-top:28px;background:var(--ink);color:var(--bg);padding:clamp(20px,3vw,32px)}
+.cta h3{margin:0;font-size:26px}
+.cta ol{margin:14px 0 0;padding-left:22px}.cta li{margin-top:8px}
+.help{margin-top:clamp(40px,6vw,72px);background:var(--em);color:#04140d;padding-block:clamp(28px,4vw,48px)}
+.help h2{font-size:clamp(26px,3vw,34px)}
+.lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:18px}
+.line{background:#fff;color:#0b0b0b;padding:16px 18px;border:2px solid #0b0b0b}
+.line b{display:block;font-size:16px}
+.line span{display:block;font-size:24px;font-weight:800;margin-top:4px;white-space:nowrap}
+.line small{display:block;font-size:14px;color:#3d4743;margin-top:4px;line-height:1.45}
+.refs{padding-block:clamp(36px,5vw,64px)}
+.refs h2{font-size:clamp(26px,3vw,34px)}
+.refs ol{list-style:none;padding:0;margin:16px 0 0;font-size:15px;line-height:1.55}
+.refs li{padding-left:2em;text-indent:-2em;margin-top:10px;overflow-wrap:anywhere}
+.foot{border-top:2px solid var(--line);font-size:14px;color:var(--soft);padding-block:20px}
+</style>
+
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#start">Common Ground</a>
+    <nav class="nav" aria-label="Posts">
+      <a href="#post-1">1. The crisis</a>
+      <a href="#post-2">2. Harm reduction</a>
+      <a href="#post-3">3. Treatment first</a>
+      <a href="#post-4">4. Common ground</a>
+      <a href="#post-5">5. The compromise</a>
+      <a href="#help">Get help</a>
+      <a href="#refs">References</a>
+    </nav>
+  </div>
+</header>
+
+<section class="wrap" id="start">
+  <div class="box">
+    <div class="t">
+      <h1>Two roads, one goal: the opioid crisis in Canada</h1>
+      <p class="lede">A five-part blog about one of Canada's hardest public-health problems. We look at it from both sides, the harm-reduction side and the treatment-first side, and then look for a solution both could accept.</p>
+    </div>
+    <div class="p" role="img" aria-label="Illustration: a medicine box, half green and half pink, joined by a black band labelled common ground.">
+      <svg viewBox="0 0 440 360" aria-hidden="true">
+        <ellipse cx="220" cy="328" rx="170" ry="16" fill="#0b0b0b" opacity=".15"/>
+        <path d="M70 110 L220 60 L370 110 L220 160Z" fill="#f4f4f4" stroke="#0b0b0b" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M70 110 L220 160 L220 320 L70 270Z" fill="#00a86b" stroke="#0b0b0b" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M220 160 L370 110 L370 270 L220 320Z" fill="#ff9fbf" stroke="#0b0b0b" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M70 110 L220 160 L220 182 L70 132Z" fill="#008a58"/>
+        <path d="M220 160 L370 110 L370 132 L220 182Z" fill="#f07ea6"/>
+        <path d="M190 150 L340 100 L340 122 L190 172Z" fill="#0b0b0b" opacity=".0"/>
+        <path d="M196 152 L220 160 L244 152 L244 312 L220 320 L196 312Z" fill="#0b0b0b"/>
+        <path d="M148 76 L172 68 L318 118 L294 126Z" fill="#0b0b0b"/>
+        <g fill="#ffffff" font-family="Schibsted Grotesk, sans-serif" font-weight="800">
+          <text x="0" y="0" font-size="22" transform="matrix(1 .333 0 1 88 196)">Harm</text>
+          <text x="0" y="0" font-size="22" transform="matrix(1 .333 0 1 88 222)">reduction</text>
+        </g>
+        <g fill="#0b0b0b" font-family="Schibsted Grotesk, sans-serif" font-weight="800">
+          <text x="0" y="0" font-size="22" transform="matrix(1 -.333 0 1 256 214)">Treatment</text>
+          <text x="0" y="0" font-size="22" transform="matrix(1 -.333 0 1 256 240)">&amp; recovery</text>
+        </g>
+        <text x="0" y="0" fill="#ffffff" font-family="Schibsted Grotesk, sans-serif" font-weight="800" font-size="12" letter-spacing="1" transform="rotate(-90) translate(-300 225)">COMMON GROUND</text>
+        <path d="M100 132 L100 250" stroke="#ffffff" stroke-width="3" opacity=".35"/>
+      </svg>
+    </div>
+    <div class="f">
+      <div><b>15 a day</b><small>opioid-related deaths in Canada, 2025 average</small></div>
+      <div><b>5,608</b><small>deaths in 2025, down 23% from 2024</small></div>
+      <div><b>53,308</b><small>apparent opioid deaths, Jan 2016 to Jun 2025</small></div>
+      <div><b>9×</b><small>higher death rate for First Nations people in Ontario, 2022</small></div>
+    </div>
+  </div>
+  <p class="src">Sources: Public Health Agency of Canada (2025, 2026); Chiefs of Ontario (2025).</p>
+  <div class="key"><span style="--c:var(--em)">Harm reduction</span><span style="--c:var(--pink)">Treatment and recovery</span><span style="--c:var(--ink)">Common ground</span></div>
+</section>
+
+<section class="wrap index" aria-labelledby="idx">
+  <h2 id="idx">The series</h2>
+  <div class="cards">
+    <a class="card" href="#post-1"><i>Post 1 · The problem</i><b>A crisis in plain sight</b><span>What the numbers say and why this is a "wicked problem."</span></a>
+    <a class="card" href="#post-2" style="--c:var(--blue)"><i>Post 2 · Side one</i><b>Keep people alive first</b><span>The case for supervised consumption and harm reduction.</span></a>
+    <a class="card" href="#post-3" style="--c:var(--orange)"><i>Post 3 · Side two</i><b>Recovery and safe communities</b><span>The case for treatment hubs and community safety.</span></a>
+    <a class="card" href="#post-4"><i>Post 4 · Common ground</i><b>Lifelines and recovery stories</b><span>Support lines, programs, and people who made it through.</span></a>
+    <a class="card" href="#post-5"><i>Post 5 · The compromise</i><b>A full continuum of care</b><span>Our proposal, and what you can do this week.</span></a>
+  </div>
+</section>
+
+<article class="wrap post" id="post-1">
+  <div class="split">
+    <div class="prose">
+      <p class="tag">Post 1 · The problem</p>
+      <h2>A crisis in plain sight</h2>
+      <p class="meta">Purpose: inform</p>
+      <p>Canada began tracking opioid deaths nationally in 2016. Since then, the numbers have been hard to take in. From January 2016 to June 2025, the Public Health Agency of Canada (PHAC) counted 53,308 apparent opioid toxicity deaths (PHAC, 2025). Almost all of them were accidental. These were people who did not plan to die.</p>
+      <p>There is some good news. Canada recorded 5,608 opioid-related deaths in 2025, about 15 a day. That is 23% fewer than in 2024 (PHAC, 2026). Federal health officials linked the drop to several things, including wider naloxone distribution and changes in the street drug supply (CTV News, 2026). Still, deaths remain higher than before the COVID-19 pandemic, and officials have called the progress fragile.</p>
+      <h3>What is driving it?</h3>
+      <p>The main killer is the toxic, unregulated drug supply. More than 80% of apparent opioid deaths in recent years involved fentanyl or its analogues (PHAC, 2025). People often do not know what is in what they are taking, so one dose can be fatal.</p>
+      <p>The supply also keeps changing. Benzodiazepines, a type of sedative, were involved in 34% of opioid toxicity deaths in 2024, up from 8% in 2018 (PHAC, 2026). Naloxone does not reverse benzodiazepines, so any response has to keep adapting.</p>
+      <p>British Columbia, Alberta and Ontario accounted for 78% of apparent opioid toxicity deaths in early 2025, and most of the people who died were men (PHAC, 2025). That is close to home for us. Ontario communities such as Toronto, Hamilton and Brampton feel this crisis every week.</p>
+      <h3>Who is most at risk</h3>
+      <p>People start using opioids for many reasons: pain after an injury or surgery, depression, anxiety, loneliness, trauma or pressure from the people around them. The Canadian Centre on Substance Use and Addiction (CCSA, n.d.) lists risk factors such as genetics, adverse childhood experiences, trauma, mental health, poverty and lack of secure housing, along with stigma and an unpredictable drug supply. None of these guarantees addiction, but each makes a person more vulnerable, especially when care and support are hard to reach.</p>
+      <p>Some communities carry far more of the harm. In Ontario, the opioid death rate for First Nations people roughly tripled between 2019 and 2022. By 2022 it reached 12.8 deaths per 10,000 people, compared with 1.4 per 10,000 for non-First Nations people, about nine times higher (Chiefs of Ontario, 2025).</p>
+      <p>Housing is tied in too. In a 2018 federal survey, addiction or substance use was the most common reason people gave for losing their housing, cited by more than 25% of respondents (Association of Municipalities of Ontario [AMO], 2024). Losing a home makes it harder to keep appointments, stay in treatment and stay safe.</p>
+      <h3>Why this is a "wicked problem"</h3>
+      <p>A wicked problem has no single cause and no single fix. Canada's health minister said there is no "silver bullet," because the crisis is tied to mental health, housing, poverty, trauma and access to care (CTV News, 2026). Because there are so many causes, reasonable people disagree on what to do first.</p>
+      <p>Over the next two posts we present the two main sides as fairly as we can. The first says the priority is keeping people alive today. The second says the priority is recovery and safe communities. Then we look for where they meet.</p>
+    </div>
+    <aside class="aside">
+      <span class="big">15</span>
+      <b>people a day</b>
+      <p>That was the average number of opioid-related deaths in Canada across 2025 (PHAC, 2026). That is roughly the size of one college classroom every two days.</p>
+    </aside>
+  </div>
+</article>
+
+<article class="wrap post" id="post-2" style="--c:var(--blue)">
+  <div class="split">
+    <div class="prose">
+      <p class="tag">Post 2 · Side one: harm reduction</p>
+      <h2>Keep people alive first</h2>
+      <p class="meta">Purpose: understand the harm-reduction view</p>
+      <p>Harm reduction starts from a simple idea: a person cannot recover if they are dead. It does not ask people to stop using drugs before it helps them. Instead it lowers the risk of dying while they are still using, and keeps them in contact with nurses and outreach workers who can connect them to treatment when they are ready.</p>
+      <h3>Supervised consumption sites</h3>
+      <p>The best-known tool is the supervised consumption site (SCS). People bring their own drugs and use them while trained staff watch, ready with naloxone and oxygen. Federal data show Ontario's sites recorded more than 1.4 million visits from 2020 to November 2025 and reversed over 26,000 overdoses (Global News, 2026).</p>
+      <p>Researchers have also asked whether sites help the neighbourhoods around them. A study in <i>The Lancet Public Health</i> examined Toronto, and found that overdose deaths fell by about 67% within 500 metres of sites after they opened (Rammohan et al., 2024). The authors note this is an association, not proof that the sites alone caused the drop, but they recommend keeping sites where overdose deaths are high.</p>
+      <h3>What happened when sites closed</h3>
+      <p>In 2024, Ontario banned supervised consumption sites within 200 metres of a school or daycare, and 10 sites had to close by the end of March 2025 (CBC News, 2024a). Supporters of harm reduction warned that people would die. In Hamilton, where the only site closed in 2025, paramedics responded to 199 overdose calls in February 2026, the highest monthly count since the city began tracking (Global News, 2026). Critics also point out that Ontario's auditor general found the decision was made without proper planning, impact analysis or public consultation (CBC News, 2024b).</p>
+      <h3>The values behind this side</h3>
+      <ul>
+        <li>Every life has value, including the lives of people who are still using.</li>
+        <li>Recovery is a process, and many people relapse before it lasts.</li>
+        <li>Meeting people where they are builds the trust that later leads to treatment.</li>
+      </ul>
+    </div>
+    <aside class="aside">
+      <span class="big">26,000+</span>
+      <b>overdoses reversed</b>
+      <p>That is the number reversed at Ontario's supervised consumption sites between 2020 and November 2025, according to federal data reported by Global News (2026).</p>
+    </aside>
+  </div>
+</article>
+
+<article class="wrap post" id="post-3" style="--c:var(--orange)">
+  <div class="split">
+    <div class="prose">
+      <p class="tag">Post 3 · Side two: treatment and community safety</p>
+      <h2>Recovery and safe communities</h2>
+      <p class="meta">Purpose: understand the treatment-first view</p>
+      <p>The other side does not want people to die either. Its argument is that keeping people safe while they use is not enough, and that public money should go mainly to getting people out of addiction and into stable lives. It also argues that neighbours, families and children have a right to feel safe where they live.</p>
+      <h3>Community safety concerns</h3>
+      <p>When Ontario's health minister announced the closures, she pointed to complaints from neighbours near sites about discarded needles and drug-related activity, and to concerns about crime near schools and daycares (CBC News, 2024c; Global News, 2024). In 2023, a mother of two was killed in a shooting near the South Riverdale site in Toronto's Leslieville area, which deepened those fears for many residents (CBC News, 2025a). People who live near a site can support the goal of saving lives and still ask whether a site belongs next to a school.</p>
+      <h3>HART Hubs: Ontario's alternative</h3>
+      <p>Ontario replaced the closed sites with Homelessness and Addiction Recovery Treatment (HART) Hubs. These hubs offer addiction treatment, primary care and supportive housing, but not supervised consumption, safer supply or needle exchange (CBC News, 2025b). The province says it is investing nearly $550 million to open 28 hubs (CTV News, 2025), and nine of the ten closing sites chose to become hubs. Former sites that converted can receive up to four times more funding than they had before.</p>
+      <p>Supporters argue this goes after the roots of the problem. Housing, treatment beds and ongoing care give people a real way out, not just a safer way to keep using. Alberta has taken a similar recovery-focused path, building recovery communities where people live and heal over a longer stay (CBC News, 2023a).</p>
+      <h3>The values behind this side</h3>
+      <ul>
+        <li>The goal should be recovery, not just survival.</li>
+        <li>Communities, especially children, deserve safe public spaces.</li>
+        <li>Funding should go to programs that move people toward health and housing.</li>
+      </ul>
+    </div>
+    <aside class="aside">
+      <span class="big">$550M</span>
+      <b>for 28 HART Hubs</b>
+      <p>Ontario's planned investment in treatment-and-housing hubs, which replaced closed consumption sites (CTV News, 2025).</p>
+    </aside>
+  </div>
+</article>
+
+<article class="wrap post" id="post-4">
+  <div class="prose">
+    <p class="tag">Post 4 · Common ground</p>
+    <h2>Lifelines and recovery stories</h2>
+    <p class="meta">Purpose: find what both sides share</p>
+    <p>After two posts of disagreement, it is easy to miss how much the two sides share. Both want fewer people to die. Both want people to recover. Both want safe neighbourhoods. The argument is mostly about order and method, not about the goal.</p>
+  </div>
+  <div class="both" role="table" aria-label="What each side wants and what they share">
+    <div class="a"><b>Harm reduction wants</b>No one to die before they are ready for treatment, and trust between users and health workers.</div>
+    <div class="m"><b>Both sides want</b>Fewer deaths, more people in long-term recovery, stable housing, and safe communities.</div>
+    <div class="c"><b>Treatment-first wants</b>Real paths out of addiction, and public spaces where families and children feel safe.</div>
+  </div>
+  <div class="prose">
+    <p>Even voices on each side point to the middle. The Ottawa Mission, which supports HART Hubs, argued that hubs and consumption sites are not mutually exclusive and serve different needs (CTV News, 2024). A physician interviewed by CBC called for a more holistic approach, including better communication with communities near sites so their safety concerns are actually addressed (CBC News, 2024d).</p>
+
+    <h3>Lifelines that work for both sides</h3>
+    <p>Some supports fit both views at once, because they keep people alive and also open a door to treatment.</p>
+    <ul>
+      <li><b>National Overdose Response Service (NORS):</b> a free, confidential, peer-run hotline at 1-888-688-6677 that runs 24/7 across Canada. A caller who is about to use alone stays on the line with an operator. If the caller stops responding, the operator sends emergency help to their location (CATIE, n.d.; CIHR, n.d.). It can also give harm-reduction information and referrals to treatment.</li>
+      <li><b>ConnexOntario:</b> a free 24/7 line at 1-866-531-2600 (or text CONNEX to 247247) that connects people in Ontario with addiction, mental health and gambling services near them (Government of Ontario, n.d.).</li>
+      <li><b>Rapid Access Addiction Medicine (RAAM) clinics:</b> walk-in clinics offering same-day care for opioid addiction, including medication and counselling, with no referral needed (Region of Durham, 2026).</li>
+      <li><b>Opioid agonist treatment:</b> medications such as methadone and buprenorphine are a first-line medical treatment for opioid addiction (Global News, 2019). This is treatment, but it also reduces harm, so it belongs to both sides.</li>
+      <li><b>Naloxone:</b> a medication that can temporarily reverse an opioid overdose. Anyone can learn to carry and use it (Government of Ontario, n.d.).</li>
+    </ul>
+
+    <h3>Recovery stories</h3>
+    <p>Real stories show that recovery rarely follows one model. People often take pieces from both sides.</p>
+    <div class="story">
+      <b>Charlotte</b>
+      <p>In Health Canada's audio series <i>In Plain Sight</i>, Charlotte Smith describes starting drugs at a young age to cope with a traumatic childhood and becoming homeless as a teenager. Her recovery now drives her to help other people who use drugs (Health Canada, n.d.-a). Her story shows that trauma often comes first, and that people in recovery become some of the best outreach workers.</p>
+    </div>
+    <div class="story">
+      <b>Sean</b>
+      <p>Sean spent about a decade addicted to opiates and lost nearly everything, ending up homeless. In <i>The Opioid Chapters</i>, he explains that his recovery came from several pieces together: methadone treatment, advocating for others, and finally having his own apartment (Healthy Debate &amp; ODPRN, 2018). His recovery needed medical treatment, a harm-reduction tool, and housing all at once.</p>
+    </div>
+    <div class="story">
+      <b>Dan and Donna</b>
+      <p>A Saskatoon couple, Dan Hearn and Donna Gilchrist, nearly lost everything to addiction, including their home and time with their son. Dan went through detox, then four weeks of in-patient treatment, then moved into sober supportive housing (CBC News, 2023b). Today they host a podcast and speak openly about addiction so it stops being a secret. Their path shows how much structured treatment and housing can do.</p>
+    </div>
+    <p class="pull">Each of these stories includes something from both sides: staying alive long enough, then real treatment and a stable home.</p>
+  </div>
+</article>
+
+<article class="wrap post" id="post-5">
+  <div class="prose">
+    <p class="tag">Post 5 · The compromise</p>
+    <h2>A full continuum of care</h2>
+    <p class="meta">Purpose: persuade and call to action</p>
+    <p>Neither side has to lose for the other to win. In our research proposal, our group argued that no single solution will end this crisis, and that Canada needs a multifaceted approach covering overdose prevention, treatment, mental health and housing. The Rogerian approach takes that one step further. We propose treating harm reduction and recovery as two stages of one path instead of two competing programs. We call it a full continuum of care: keep people alive, connect them to treatment, and support them in recovery, while taking neighbours' safety seriously at every stage.</p>
+  </div>
+  <div class="plan">
+    <div class="step a"><b>1. Keep life-saving services where deaths are highest</b><p>Allow supervised consumption where overdose deaths are high, but away from schools and daycares, so the province's safety concern is respected.</p></div>
+    <div class="step m"><b>2. Sign good-neighbour agreements</b><p>Every site commits to needle pickup, security, a community liaison, and regular public meetings with residents.</p></div>
+    <div class="step c"><b>3. Make every visit a door to treatment</b><p>Link each site to a HART Hub or RAAM clinic, so a person who is ready can start treatment the same day.</p></div>
+    <div class="step c"><b>4. Fund affordable and supportive housing</b><p>Stable housing makes it possible to attend appointments and stay in recovery. Keep investing in HART Hubs, recovery beds and supportive housing.</p></div>
+    <div class="step a"><b>5. Put naloxone everywhere</b><p>By 2019, more than 61,000 naloxone kits had been used to reverse an overdose (Hatt, 2021). Expand free kits and training to colleges, workplaces and shelters, and promote NORS for people who use alone.</p></div>
+    <div class="step m"><b>6. Reach young people early</b><p>Fund counselling, therapy and early-intervention programs so youth dealing with depression or distress have support before they turn to substances.</p></div>
+    <div class="step m"><b>7. Teach it as a health issue</b><p>Bring education like Health Canada's Know More Opioids campaign into schools and communities, to explain the risks, show how to respond to an overdose, and reduce stigma (Health Canada, n.d.-b).</p></div>
+    <div class="step m"><b>8. All levels of government, one plan</b><p>Ottawa funds and tracks the data; provinces run treatment, mental health and housing; cities and community groups deliver education and naloxone. All of them publish results and adjust.</p></div>
+  </div>
+  <div class="prose">
+    <p>This plan answers the main worry on each side. Harm-reduction supporters get services that keep people alive. Treatment-first supporters get community safety and real investment in recovery, housing and prevention. Both get public results they can check. Because First Nations communities are hit hardest, every part of the plan should be designed and delivered with First Nations leadership, not just for them.</p>
+  </div>
+  <div class="cta">
+    <h3>What you can do this week</h3>
+    <ol>
+      <li>Save the NORS number (1-888-688-6677) and ConnexOntario (1-866-531-2600) in your phone. You may need them for a friend one day.</li>
+      <li>Get a free naloxone kit and learn how to use it. Many Ontario pharmacies and public health units give them out.</li>
+      <li>Learn about the Good Samaritan Drug Overdose Act. It gives some legal protection to people who call 911 during an overdose.</li>
+      <li>Write to your MPP asking for a plan that combines life-saving services and treatment, based on evidence.</li>
+      <li>Talk about addiction without shame. As the people in Post 4 show, stigma keeps people from asking for help.</li>
+    </ol>
+  </div>
+</article>
+
+<section class="help" id="help">
+  <div class="wrap">
+    <h2>Need help now?</h2>
+    <div class="lines">
+      <div class="line"><b>Emergency or overdose</b><span>911</span><small>Call right away. Give naloxone if you have it.</small></div>
+      <div class="line"><b>National Overdose Response Service</b><span>1-888-688-6677</span><small>Free, confidential, 24/7. Call or text before using alone.</small></div>
+      <div class="line"><b>ConnexOntario</b><span>1-866-531-2600</span><small>24/7 addiction and mental health referrals. Text CONNEX to 247247.</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap refs" id="refs">
+  <h2>References</h2>
+  <ol>
+    <li>Association of Municipalities of Ontario. (2024). <i>The opioid crisis: A municipal perspective</i>. https://www.amo.on.ca/sites/default/files/assets/DOCUMENTS/Opioids/2024/AMO_Opioid-Crisis_2024-07-02.pdf</li>
+    <li>Canadian Centre on Substance Use and Addiction. (n.d.). <i>Opioids</i>. https://ccsa.ca/opioids</li>
+    <li>CATIE. (n.d.). <i>National Overdose Response Service</i>. https://catie.ca/programming-connection/national-overdose-response-service</li>
+    <li>CBC News. (2023a). <i>We looked at some of the ways out of addiction in Alberta. Read what we discovered</i>. https://www.cbc.ca/lite/story/1.6738571</li>
+    <li>CBC News. (2023b). <i>In sickness and in health</i>. https://www.cbc.ca/newsinteractives/features/in-sickness-and-in-health-saskatoon-couple-addiction-recovery</li>
+    <li>CBC News. (2024a, August 20). <i>Ontario bans drug consumption sites near schools, child-care centres</i>. https://www.cbc.ca/1.7299376</li>
+    <li>CBC News. (2024b). <i>Advocates warn 'people will die' as a result of Ford government's decision to close CTS in Guelph, Kitchener</i>. https://www.cbc.ca/1.7400926</li>
+    <li>CBC News. (2024c). <i>Front-line workers warn supervised drug site closures 'will kill'</i>. https://www.cbc.ca/lite/story/1.7305091</li>
+    <li>CBC News. (2024d, August 24). <i>Ontario needs holistic approach to drug treatment amid consumption site closures, doctor says</i>. https://www.cbc.ca/lite/story/1.7303621</li>
+    <li>CBC News. (2025a, March). <i>Leslieville drug consumption site closes doors for good in response to Ontario law</i>. https://www.cbc.ca/lite/story/1.7490536</li>
+    <li>CBC News. (2025b, April 1). <i>Ontario opens homelessness and addiction hubs, replacing consumption sites near schools and daycares</i>. https://www.cbc.ca/lite/story/1.7498827</li>
+    <li>Canadian Institutes of Health Research. (n.d.). <i>National Overdose Response Service</i>. https://cihr-irsc.gc.ca/e/54440.html</li>
+    <li>Chiefs of Ontario. (2025, October 6). <i>First Nations people in Ontario disproportionately affected by opioid crisis, new report shows</i> [News release]. https://chiefs-of-ontario.org/first-nations-people-in-ontario-disproportionately-affected-by-opioid-crisis-new-report-shows/</li>
+    <li>CTV News. (2024). <i>Ottawa Mission campaigning to save supervised consumption sites in Ontario</i>. https://www.ctvnews.ca/ottawa/article/ottawa-mission-campaigning-to-save-supervised-consumption-sites-in-ontario/</li>
+    <li>CTV News. (2025). <i>West Toronto supervised consumption site shutting down after Ford government pulls funding</i>. https://www.ctvnews.ca/toronto/local/article/west-toronto-supervised-consumption-site-shutting-down-after-ford-government-pulls-funding/</li>
+    <li>CTV News. (2026). <i>Federal officials cite decline in opioid-related deaths but warn progress is fragile</i>. https://www.ctvnews.ca/canada/article/federal-officials-cite-decline-in-opioid-related-deaths-but-warn-progress-is-fragile/</li>
+    <li>Global News. (2019). <i>For more than five years he was addicted to opioids. This is one man's story of recovery</i>. https://globalnews.ca/news/4960237/opioid-addiction-recovery/</li>
+    <li>Global News. (2024). <i>Ontario health minister went against review recommendations on consumption sites</i>. https://globalnews.ca/news/10709307/ontario-supervised-consumption-site-ignore-recommendation/</li>
+    <li>Global News. (2026). <i>As clock ticks down for Ontario consumption sites, users fear they won't survive</i>. https://globalnews.ca/news/11851121/ontario-consumption-sites/</li>
+    <li>Government of Ontario. (n.d.). <i>Understanding opioids</i>. https://www.ontario.ca/page/understanding-opioids</li>
+    <li>Hatt, L. (2021). <i>The opioid crisis in Canada</i>. Library of Parliament. https://lop.parl.ca/sites/PublicWebsite/default/en_CA/ResearchPublications/202123E</li>
+    <li>Health Canada. (n.d.-a). <i>Audio series on opioids: In Plain Sight</i>. https://www.canada.ca/en/health-canada/services/opioids/toolkit/in-plain-sight.html</li>
+    <li>Health Canada. (n.d.-b). <i>Know More: Opioid public awareness</i>. https://www.canada.ca/en/health-canada/services/opioids/know-more-public-awareness.html</li>
+    <li>Healthy Debate &amp; Ontario Drug Policy Research Network. (2018, December 5). <i>The Opioid Chapters: Chapter 5, Sean</i>. https://deptmedicine.utoronto.ca/news/opioid-chapters-chapter-5-sean</li>
+    <li>Public Health Agency of Canada. (2025). <i>Opioid- and stimulant-related harms in Canada</i>. https://health-infobase.canada.ca/substance-related-harms/opioids-stimulants/</li>
+    <li>Public Health Agency of Canada. (2026, June 15). <i>Statement from the Council of Chief Medical Officers of Health: Latest national data on substance-related harms</i>. https://www.canada.ca/en/public-health/news/2026/06/statement-from-the-council-of-chief-medical-officers-of-health-latest-national-data-on-substance-related-harms.html</li>
+    <li>Rammohan, I., Gaines, T., Scheim, A., Bayoumi, A., &amp; Werb, D. (2024). Overdose mortality incidence and supervised consumption services in Toronto, Canada: An ecological study and spatial analysis. <i>The Lancet Public Health, 9</i>(2), e79–e87. https://doi.org/10.1016/S2468-2667(23)00300-6</li>
+    <li>Region of Durham. (2026). <i>Opioids</i>. https://www.durham.ca/opioids</li>
+  </ol>
+</section>
+<footer class="wrap foot">Common Ground · ENGL17889GD English &amp; Composition, Sheridan College, Professor Jelena Marelj. By Kye Anne Fisher, Mahrukh Khan, Tyler Sloboda, Danica Hooper and Olayinka Abimbowo. Written in the Rogerian style. This blog is for education and is not medical advice.</footer>
+
+</body>
+</html>
